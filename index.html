@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>補償賃金仮説と効率賃金仮説 丸わかり | 労働経済論 第7回</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-2: #0e7490;
+  --accent-3: #b45309;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #f1f1ec;
+  --highlight: #fef3c7;
+  --good: #047857;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--ink-soft);
+  background: var(--bg);
+  line-height: 1.75;
+}
+.page { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+@media (max-width: 620px) { .page { padding: 20px 14px 60px; } }
+
+.cover {
+  border-left: 6px solid var(--accent);
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  margin-bottom: 24px;
+}
+.cover .eyebrow { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; margin-bottom: 6px; }
+.cover h1 { font-size: 28px; font-weight: 900; color: var(--accent); margin: 0 0 6px; line-height: 1.3; letter-spacing: .02em; }
+.cover .sub { font-size: 14px; color: var(--muted); }
+
+section { margin: 40px 0; }
+.section-title {
+  font-size: 22px; font-weight: 900; color: var(--ink);
+  margin: 0 0 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+h3 { font-size: 17px; font-weight: 700; color: var(--accent); margin: 28px 0 10px; line-height: 1.3; }
+h4 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 18px 0 8px; }
+p { margin: 10px 0; font-size: 15px; }
+strong { color: var(--ink); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; font-size: 15px; }
+
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; height: 26px; padding: 0 10px;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: white;
+}
+.step-badge.intro { background: var(--accent); }
+.step-badge.step1 { background: var(--accent); }
+.step-badge.step2 { background: var(--accent-2); }
+.step-badge.step3 { background: var(--accent-3); }
+.step-badge.summary { background: var(--accent); }
+
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 8px; }
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; } }
+.toc a {
+  display: block; padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px;
+  text-decoration: none; color: var(--ink); transition: all .15s;
+}
+.toc a:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30, 58, 138, .08); border-color: #c7d2fe; }
+.toc .num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; }
+.toc .ttl { font-size: 15px; font-weight: 700; color: var(--accent); margin: 4px 0 2px; }
+.toc .desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 22px; margin: 16px 0; box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+.callout { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 10px 10px 4px; padding: 12px 16px; margin: 14px 0; }
+.callout.step2 { background: #fff7ed; border-left-color: var(--accent-3); }
+.callout.intro { background: #eef2ff; border-left-color: var(--accent); }
+.callout p { margin: 6px 0; font-size: 14.5px; }
+.callout ul { margin: 6px 0; }
+
+.note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0; }
+.note .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #92400e; margin-right: 8px; }
+.note p { margin: 4px 0; }
+
+.math-block { background: #f8f8f3; border: 1px dashed #d6d3c7; border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 16px; overflow-x: auto; }
+
+.discuss { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 12px 12px 4px; padding: 14px 18px; margin: 18px 0; }
+.discuss-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.discuss-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #fff; background: var(--accent-2); padding: 3px 10px; border-radius: 999px; }
+.discuss-time { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.discuss-q { font-size: 15px; font-weight: 700; color: var(--ink); margin: 4px 0; line-height: 1.7; }
+.discuss-hint { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+.discuss-hint details { margin-top: 6px; }
+.discuss-hint summary { cursor: pointer; font-weight: 700; color: var(--accent-2); font-size: 13px; }
+.discuss-hint summary:hover { color: var(--accent); }
+.discuss-hint .body { padding: 8px 0 0; font-size: 13.5px; }
+
+.answer-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+.answer-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.answer-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 999px; }
+.answer-id { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; color: var(--accent-3); letter-spacing: .06em; }
+.answer-q { font-size: 14px; color: var(--ink); margin: 4px 0 8px; line-height: 1.7; font-weight: 500; }
+textarea.answer-input {
+  width: 100%; min-height: 90px; padding: 10px 12px;
+  border: 1px solid #e5d99c; border-radius: 8px; background: #fffef9;
+  font-family: inherit; font-size: 14px; color: var(--ink); resize: vertical; line-height: 1.6;
+}
+textarea.answer-input:focus { outline: none; border-color: var(--accent-3); background: #ffffff; }
+.answer-save { display: inline-block; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.answer-save.saved { color: var(--good); font-weight: 700; }
+
+.graph-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 18px 0; }
+.graph-title { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .06em; margin-bottom: 10px; }
+canvas { display: block; width: 100%; height: 320px; background: #fff; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 14px; padding: 12px 14px; background: #fafaf7; border-radius: 10px; }
+.control { display: flex; flex-direction: column; gap: 4px; min-width: 180px; flex: 1; }
+.control label { font-size: 12px; font-weight: 700; color: var(--ink-soft); display: flex; justify-content: space-between; align-items: center; }
+.control input[type=range] { width: 100%; accent-color: var(--accent); }
+.readout { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--ink); background: #f5f5ef; border-radius: 6px; padding: 2px 7px; display: inline-block; }
+.readout-panel { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 10px 14px; margin-top: 10px; background: #f8fafc; border-radius: 10px; font-size: 13px; }
+.readout-panel .item { display: inline-flex; gap: 6px; align-items: center; }
+.readout-panel .k { font-weight: 700; color: var(--ink-soft); }
+
+.verdict { margin-top: 12px; padding: 12px 14px; background: #ecfeff; border: 1px solid #a5f3fc; border-radius: 10px; font-size: 14px; line-height: 1.7; }
+.verdict strong { color: var(--accent); }
+.verdict .ok { color: var(--good); font-weight: 700; }
+.verdict .ng { color: var(--danger); font-weight: 700; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 14px 0; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: center; }
+th { background: #f5f5ef; font-weight: 700; }
+td.lead { text-align: left; font-weight: 700; color: var(--ink); }
+td.left { text-align: left; }
+td.highlight { background: var(--highlight); font-weight: 700; }
+
+.static-graph { background: #fcfcfa; border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px; margin: 14px 0; }
+.static-graph svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.caption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+.goal-list { list-style: none; padding: 0; margin: 12px 0; }
+.goal-list li { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 14px; }
+.goal-list li .gnum {
+  display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-right: 8px; letter-spacing: .04em;
+}
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split { grid-template-columns: 1fr; } }
+.split .card { margin: 0; }
+.split .card h4 { margin-top: 0; }
+
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }
+a.inline-link { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="eyebrow">労働経済論 第7回 補助教材</div>
+  <h1>補償賃金仮説と効率賃金仮説 丸わかり</h1>
+  <div class="sub">同じくらいキツい仕事でも、なぜ賃金が違うのか — 労働者が要求する側の論理と、企業が支払う側の論理</div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#intro">
+    <div class="num">00 / INTRO</div>
+    <div class="ttl">なぜ賃金は仕事ごとに違うのか</div>
+    <div class="desc">事前学習の振り返りと、本日の2つの問い</div>
+  </a>
+  <a href="#step1">
+    <div class="num">01 / 復習</div>
+    <div class="ttl">消費余暇モデルを思い出す</div>
+    <div class="desc">効用・予算制約・最適な働き方</div>
+  </a>
+  <a href="#step2">
+    <div class="num">02 / STEP 2</div>
+    <div class="ttl">補償賃金仮説</div>
+    <div class="desc">直感 → モデル化 → 演習 → 実証</div>
+  </a>
+  <a href="#step3">
+    <div class="num">03 / STEP 3</div>
+    <div class="ttl">効率賃金仮説</div>
+    <div class="desc">直感 → モデル化 → 演習 → 実証</div>
+  </a>
+  <a href="#summary">
+    <div class="num">04 / SUMMARY</div>
+    <div class="ttl">まとめと次回への課題</div>
+    <div class="desc">2つの仮説の対比と情報の非対称性へ</div>
+  </a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2 class="section-title"><span class="step-badge intro">INTRO</span>なぜ賃金は仕事ごとに違うのか</h2>
+
+  <p>前回（第6回）の事前学習では、<strong>10業界を「40歳時点の平均賃金が高い順」</strong>に並べ、学歴や勤続年数<strong>以外</strong>に賃金を左右する要因を考えてもらった。実際、同じくらいの能力・同じくらいの勤続でも、<strong>就く仕事や業界によって賃金は大きく異なる</strong>。これはなぜだろうか。</p>
+
+  <p>今回は、この「仕事ごとの賃金差」を説明する2つの代表的な考え方を学ぶ。両者は、<strong>誰が・なぜ高い賃金を生み出すのか</strong>という視点が正反対である。</p>
+
+  <div class="split">
+    <div class="card">
+      <h4>補償賃金仮説（労働者が要求する側）</h4>
+      <p>キツい・危険な仕事は、そのままでは選ばれない。<strong>労働者がその辛さを埋めるだけの賃金プレミアムを要求する</strong>から、賃金が高くなる。</p>
+    </div>
+    <div class="card">
+      <h4>効率賃金仮説（企業が支払う側）</h4>
+      <p>キツさは同じでも、<strong>企業があえて相場より高い賃金を払う</strong>ことがある。サボりや不正を防ぎ、辞めさせないための仕組みとして機能する。</p>
+    </div>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 0</span>
+      <span class="discuss-time">目安：3 分</span>
+    </div>
+    <div class="discuss-q">前回並べた10業界（自動車・鉄道・建設・介護・創薬ベンチャー・食品・外食・化粧品・総合商社・証券）のうち、「仕事のキツさ・危険の割に賃金が高い／低い」と感じる業界はどれか。逆に「キツさだけでは説明できないほど賃金が高い」と感じる業界はあるか、周りの3〜4人で挙げてみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・身体的・精神的な負担、危険、不規則な勤務といった「辛さ」で説明できそうな業界はどれか<br>
+          ・辛さでは説明しにくいのに高賃金の業界（金融など）はないか<br>
+          ・前者は「補償賃金」、後者は「効率賃金」のヒントになる
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <h3>本日のゴール</h3>
+  <ol class="goal-list">
+    <li><span class="gnum">G1</span><strong>消費余暇モデル</strong>（効用 $u(c,\ell)$・予算制約・最適な働き方）を思い出し、最適な余暇 $\ell^*=\tfrac{t}{2}+\tfrac{y}{2w}$ の意味を説明できる</li>
+    <li><span class="gnum">G2</span><strong>補償賃金仮説</strong>を説明し、仕事の辛さ $z$ を効用に組み込んだモデルで「辛い仕事ほど必要な賃金プレミアム」を計算できる</li>
+    <li><span class="gnum">G3</span><strong>効率賃金仮説</strong>を説明し、不正利益 $v$・発覚確率 $p$ から「不正を防ぐ最低の上乗せ賃金 $\bar w = w + \frac{(1-p)v}{p}$」を導ける</li>
+    <li><span class="gnum">G4</span>2つの仮説が<strong>「労働者が要求する側」「企業が支払う側」</strong>という正反対の論理であることを対比し、実証研究の知見と結びつけられる</li>
+  </ol>
+</section>
+
+<!-- STEP 1 復習 -->
+<section id="step1">
+  <h2 class="section-title"><span class="step-badge step1">復習</span>消費余暇モデルを思い出す</h2>
+
+  <p>2つの仮説のうち、補償賃金仮説は<strong>労働者の選択</strong>のモデルで説明する。その土台が、1年生のミクロ経済学で学んだ<strong>消費余暇モデル</strong>である。まずここを手早く思い出そう。</p>
+
+  <h3>効用：消費 $c$ と余暇 $\ell$ の両方が大事</h3>
+  <p>労働者の満足度（＝<strong>効用</strong>）は、<strong>消費水準 $c$</strong>（consumption）と<strong>余暇 $\ell$</strong>（leisure）で決まる。どちらも多いほど嬉しい。具体例として、最もシンプルな掛け算の形</p>
+  <div class="math-block">
+    $$ u(c,\ell) = c \times \ell $$
+  </div>
+  <p>を使う。足し算 $c+\ell$ ではなく掛け算にするのは、<strong>消費ゼロや余暇ゼロでは生活できない</strong>（効用がゼロになる）という現実を表すためである。このとき無差別曲線は原点に向かって凸になる。</p>
+
+  <h3>2つの制約：お金と時間</h3>
+  <p>$w$ を時給、$t$ を利用可能時間、$h$ を労働時間、$y$ を労働以外の収入とすると、制約は次の2本になる。</p>
+  <div class="math-block">
+    \begin{aligned}
+    c &\le wh + y && \text{(予算制約：消費できるのは労働収入+労働以外収入まで)}\\
+    t &= h + \ell && \text{(時間制約：使える時間を労働と余暇に割り振る)}
+    \end{aligned}
+  </div>
+  <p>時間制約を $h = t - \ell$ と変形して予算制約に代入すると、$c$ と $\ell$ だけの関係になる。<strong>余暇 $\ell$ を増やそうとすると消費 $c$ が減る</strong>というトレードオフを表している。</p>
+
+  <h3>最適な働き方</h3>
+  <p>制約を満たす範囲で効用 $u=c\ell$ が最大になる点を求めると、最適な余暇は次のようになる。</p>
+  <div class="math-block">
+    $$ \ell^{*} = \frac{t}{2} + \frac{y}{2w} $$
+  </div>
+  <ul>
+    <li><strong>労働以外の収入がゼロ（$y=0$）</strong>のとき、$\ell^*=\tfrac{t}{2}$。ちょうど半分の時間だけ働き、半分が余暇になる。</li>
+    <li><strong>$y$ が増える</strong>と $\ell^*$ も増える（働かなくても収入があるので、労働を減らして余暇を増やす）。</li>
+    <li><strong>$y>0$ のとき $w$ が増える</strong>と、右側の分母に $w$ があるので $\tfrac{y}{2w}$ が小さくなり、余暇は減る（労働時間を増やす）。</li>
+  </ul>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 540 320" xmlns="http://www.w3.org/2000/svg">
+      <!-- 軸 -->
+      <line x1="60" y1="270" x2="500" y2="270" stroke="#4b5563" stroke-width="1.2"/>
+      <line x1="60" y1="270" x2="60" y2="30" stroke="#4b5563" stroke-width="1.2"/>
+      <polygon points="500,270 494,267 494,273" fill="#4b5563"/>
+      <polygon points="60,30 57,36 63,36" fill="#4b5563"/>
+      <text x="40" y="44" font-size="13" fill="#4b5563" font-style="italic">c</text>
+      <text x="486" y="288" font-size="13" fill="#4b5563" font-style="italic">ℓ</text>
+      <text x="46" y="284" font-size="12" fill="#6b7280">O</text>
+
+      <!-- 最適点への補助線（破線） -->
+      <line x1="260" y1="165" x2="260" y2="270" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 3"/>
+      <line x1="260" y1="165" x2="60" y2="165" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 3"/>
+
+      <!-- 予算線（傾き -w、縦切片 wt+y から ℓ=t まで） -->
+      <line x1="60" y1="60" x2="460" y2="270" stroke="#1e3a8a" stroke-width="3"/>
+      <text x="66" y="52" font-size="12" fill="#1e3a8a" font-family="JetBrains Mono, monospace">wt + y</text>
+      <text x="460" y="288" font-size="12" fill="#6b7280" font-family="JetBrains Mono, monospace" text-anchor="middle">t</text>
+
+      <!-- 無差別曲線 u = cℓ（接点 ℓ*=t/2 で予算線に接する双曲線 c = U*/ℓ） -->
+      <path d="M 180 95 L 196 115.6 L 212 131.8 L 228 145 L 244 155.9 L 260 165 L 284 176.3 L 312 186.7 L 344 196.1 L 380 204.4 L 420 211.7 L 460 217.5" fill="none" stroke="#0e7490" stroke-width="2.2"/>
+      <text x="322" y="96" font-size="12" font-weight="700" fill="#0e7490">無差別曲線</text>
+
+      <!-- 接点（最適点：予算線と無差別曲線が一点で接する） -->
+      <circle cx="260" cy="165" r="5" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+      <text x="44" y="169" font-size="11" fill="#6b7280" text-anchor="end">c*</text>
+      <text x="260" y="288" font-size="11" fill="#b91c1c" text-anchor="middle">最適な ℓ*</text>
+    </svg>
+    <div class="caption">予算線（傾き $-w$、縦切片 $wt+y$）と無差別曲線 $u=c\ell$ が<strong>ちょうど一点で接し</strong>、その接点が最適な $(c^*,\ell^*)$。横軸の値が最適な余暇 $\ell^*$ になる。</div>
+  </div>
+
+  <h3>最適余暇の計算機</h3>
+  <p>時給 $w$ と労働以外の収入 $y$ を動かして、最適な余暇 $\ell^*=\tfrac{t}{2}+\tfrac{y}{2w}$ と労働時間 $h^*=t-\ell^*$ がどう変わるか確かめよう（利用可能時間は $t=16$ 時間で固定）。</p>
+  <div class="graph-wrap">
+    <div class="graph-title">最適な働き方（$t = 16$ 時間）</div>
+    <div class="controls">
+      <div class="control">
+        <label>時給 $w$ <span class="readout" id="r1-w">1000 円</span></label>
+        <input type="range" id="s1-w" min="800" max="3000" step="100" value="1000">
+      </div>
+      <div class="control">
+        <label>労働以外の収入 $y$ <span class="readout" id="r1-y">0 円</span></label>
+        <input type="range" id="s1-y" min="0" max="16000" step="1000" value="0">
+      </div>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">最適な余暇 $\ell^*$：</span><span class="readout" id="r1-l">8.0 時間</span></span>
+      <span class="item"><span class="k">労働時間 $h^*$：</span><span class="readout" id="r1-h">8.0 時間</span></span>
+    </div>
+    <div class="verdict" id="v1">労働以外の収入がゼロのときは、ちょうど半分（8時間）が労働、半分が余暇になる。</div>
+  </div>
+</section>
+
+<!-- STEP 2 補償賃金仮説 -->
+<section id="step2">
+  <h2 class="section-title"><span class="step-badge step2">STEP 2</span>補償賃金仮説</h2>
+
+  <h3>① 直感：どんな仕事だと賃金が高いのか</h3>
+  <p>同じ時給でも、人はラクな仕事を選ぶ。次の問いを考えてみよう。</p>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 1</span>
+      <span class="discuss-time">目安：3 分</span>
+    </div>
+    <div class="discuss-q">アルバイトの時給が、コンビニも引越し手伝いも同じ <strong>1,100 円</strong> だとする。あなたはどちらで働きたいか。多くの人はコンビニを選ぶはずだが、それはなぜか。逆に、引越しを選ぶ人がいるとしたら、その理由は何か。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・コンビニのほうが体力的にラク（＝労働の「辛さ・ダメージ」が小さい）<br>
+          ・引越しは客とのコミュニケーションが少ない、短期で稼げる、など別の魅力もありうる<br>
+          ・辛い仕事は、それを埋めるだけ時給が高くないと選ばれにくい
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <p>多くの人がコンビニを選ぶなら、引越しのような<strong>辛い仕事は、そのダメージの差を補うくらい時給が高くないと選ばれない</strong>。たとえば、ある人にとって1時間あたりのダメージ（＝費用）がコンビニで 800 円、引越しで 1,500 円なら、引越しは時給が<strong>700 円以上高く</strong>ないと割に合わない。</p>
+
+  <div class="callout">
+    <p>このように、<strong>仕事のキツさを反映して賃金が決まる</strong>という考え方を<strong>補償賃金仮説</strong>という。もちろん、辛さの感じ方には個人差があるので、同じ条件でもコンビニを選ぶ人・引越しを選ぶ人の両方が存在する。</p>
+  </div>
+
+  <h3>② モデル化：辛さ $z$ を効用に組み込む</h3>
+  <p>補償賃金仮説を、復習した消費余暇モデルで表そう。仕事の辛さを表す数値 $z\ (\ge 0)$ を導入し、<strong>労働時間 $h$ に比例して効用を直接下げる</strong>項を加える。</p>
+  <div class="math-block">
+    $$ U(c,\ell,z) = c \times \ell - \alpha\, z\, h \qquad (h = t-\ell) $$
+  </div>
+  <p>$\alpha\ (\ge 0)$ は、その辛さをどれだけ負担に感じるかという<strong>個人の受容度</strong>を表す。$z=0$（辛くない仕事）なら、ちょうど復習の $u=c\ell$ に戻る点がポイントだ。$z$ を足すと何が変わるかを1ステップずつ見ていく。</p>
+
+  <p>予算制約 $c=w(t-\ell)+y$ を代入して効用を最大化すると、最適な余暇は次のようになる。</p>
+  <div class="math-block">
+    $$ \ell^{*} = \frac{t}{2} + \frac{y + \alpha z}{2w} $$
+  </div>
+  <div class="callout step2">
+    <p>復習の $\ell^*=\tfrac{t}{2}+\tfrac{y}{2w}$ に、<strong>$\dfrac{\alpha z}{2w}$ が足されただけ</strong>。つまり<strong>辛い仕事（$z$ が大きい）ほど余暇を増やす＝労働時間を減らす</strong>。辛い仕事は「同じ時給なら、あまり働きたくない」という直感と一致する。</p>
+  </div>
+
+  <h3>③ 演習：必要な賃金プレミアムを求める</h3>
+  <p>辛さの異なる2つの仕事を比べよう。<strong>仕事1（ラク、$z=0$）</strong>で時給 $w$ のとき、労働者が得る最大の効用を $U_1$ とする。<strong>仕事2（辛い、$z>0$）</strong>でこの $U_1$ と同じ効用を得るには、時給をいくらにすればよいか。その差が<strong>補償賃金プレミアム</strong>である。</p>
+  <p>下のスライダーで、基準の時給 $w$・仕事2の辛さ $z$・受容度 $\alpha$ を動かし、仕事2に必要な時給とプレミアムを確かめよう（$t=16$、$y=0$）。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">補償賃金プレミアム（仕事1: $z=0$ と同じ効用を得るために仕事2に必要な時給）</div>
+    <canvas id="canvas-comp"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>基準の時給 $w$（仕事1） <span class="readout" id="r2-w">1000 円</span></label>
+        <input type="range" id="s2-w" min="800" max="2000" step="50" value="1000">
+      </div>
+      <div class="control">
+        <label>仕事2の辛さ $z$ <span class="readout" id="r2-z">1.0</span></label>
+        <input type="range" id="s2-z" min="0" max="2" step="0.1" value="1">
+      </div>
+      <div class="control">
+        <label>受容度 $\alpha$ <span class="readout" id="r2-a">4000</span></label>
+        <input type="range" id="s2-a" min="1000" max="8000" step="500" value="4000">
+      </div>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">仕事1の効用 $U_1$：</span><span class="readout" id="r2-u1">—</span></span>
+      <span class="item"><span class="k">仕事2に必要な時給 $w_2$：</span><span class="readout" id="r2-w2">—</span></span>
+      <span class="item"><span class="k">プレミアム $w_2 - w$：</span><span class="readout" id="r2-prem">—</span></span>
+    </div>
+    <div class="verdict" id="v2">辛い仕事ほど、同じ満足度を得るために必要な時給は高くなる。</div>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q1</span>
+    </div>
+    <div class="answer-q">上の計算機で「基準時給 $w=1000$、辛さ $z=1$、受容度 $\alpha=4000$」にしたとき、仕事2に必要な時給とプレミアムはいくらになったか。数値を書き、「辛さ $z$ を大きくするとプレミアムがどう変わるか」を1文で説明しよう。</div>
+    <textarea class="answer-input" data-qid="q1" placeholder="w2 = … 円, プレミアム = … 円&#10;z を大きくすると：…"></textarea>
+    <span class="answer-save" data-for="q1">未保存</span>
+  </div>
+
+  <h3>④ 実証：危険な仕事の賃金プレミアム</h3>
+  <p>補償賃金仮説は、<strong>致命的なリスク（死亡リスク）に直面する仕事</strong>でよく検証されてきた。労働者はリスクの高い仕事に対して、高い賃金を要求する傾向がある。</p>
+  <ul>
+    <li><strong>Black and Kniesner (2003)</strong>：NIOSHデータを用いた推定では、死亡リスクが10万人あたり1人高い（＝0.0001%ポイント高い）仕事には、年収でおよそ <strong>$573</strong> 相当の上乗せが必要とされることがわかった。</li>
+    <li>ただし、<strong>リスクの測定方法によっては統計的に誤った結果</strong>が得られることもあり、データの選択と測定誤差への配慮が欠かせない。</li>
+    <li><strong>統計的生命価値（VSL）</strong>について、Kniesner and Leeth (2010) は標準的な推定で <strong>約 700 万ドル〜1,200 万ドル</strong>の範囲に収まることを示した。</li>
+  </ul>
+  <div class="note">
+    <span class="tag">注意</span>
+    <p>VSLは「命に値段をつける」ものではなく、<strong>「ごくわずかな死亡リスクの削減に対して、人々が平均してどれだけ支払うか」を集計した金額</strong>である。多数の人の小さな支払い意思額を足し合わせると、統計的に「1人分の命」に相当する金額になる、という考え方だ。</p>
+  </div>
+</section>
+
+<!-- STEP 3 効率賃金仮説 -->
+<section id="step3">
+  <h2 class="section-title"><span class="step-badge step3">STEP 3</span>効率賃金仮説</h2>
+
+  <h3>① 直感：なぜ企業はあえて高い賃金を払うのか</h3>
+  <p>補償賃金仮説は「辛い仕事だから賃金が高い」だった。しかし現実には、<strong>キツさは同じくらいなのに賃金が高い仕事</strong>がある。銀行員や公務員などは、仕事の辛さに対して賃金が高いと考えられている。</p>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 2</span>
+      <span class="discuss-time">目安：3 分</span>
+    </div>
+    <div class="discuss-q">企業が労働者に対して、その人が生み出す価値（限界生産性）<strong>よりも高い</strong>賃金をあえて払おうとするのは、どのようなときだろうか。なぜ損をしてまで高く払うのか考えてみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・労働者の不正やサボりが、会社に大きな損害を与える仕事ではないか<br>
+          ・行動を1つひとつ監視するのは難しく、コストもかかる<br>
+          ・「クビになると損をする」状態を作れば、わざわざ監視しなくても不正を防げる
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <h3>② モデル化：不正を防ぐ上乗せ賃金</h3>
+  <p>ある仕事では、労働者が不正行為（横領・情報漏洩など）をすると<strong>私的な利益 $v\ (>0)$</strong> を得られるとする。ただしこの不正は<strong>確率 $p$ で発覚</strong>し、発覚すると解雇されて、その後は通常の賃金（年収）$w$ の仕事に就くことになる。企業はこの不正を防ぐために、通常より上乗せした賃金 $\bar w\ (>w)$ を設定したい。</p>
+
+  <p>労働者にとって、<strong>不正をしない方が得</strong>になる条件を考える。それぞれの期待利得を比べる。不正が発覚すると解雇されて賃金が $w$ に下がり、<strong>そのとき私的利益 $v$ も得られない</strong>点に注意する。</p>
+  <div class="math-block">
+    \begin{aligned}
+    \text{正直に働く（確実に）}:\quad & \bar w \\[2pt]
+    \text{不正を行う}:\quad & \underbrace{(1-p)(\bar w + v)}_{\text{発覚せず}} + \underbrace{p\,w}_{\text{発覚・解雇}}
+    \end{aligned}
+  </div>
+  <p>「正直に働く方が得」となる条件（正直の利得 $\ge$ 不正の期待利得）を整理すると、</p>
+  <div class="math-block">
+    $$ \bar w \;\ge\; (1-p)(\bar w + v) + p\,w \qquad\Longleftrightarrow\qquad \bar w \;\ge\; w + \frac{(1-p)\,v}{p} $$
+  </div>
+  <div class="callout step2">
+    <p>不正を防ぐ<strong>最低の上乗せ賃金は $\dfrac{(1-p)\,v}{p}$</strong>。発覚確率 $p$ が小さい（＝<strong>見つかりにくい</strong>）ほど大きくなり、$p=1$（必ず発覚）なら上乗せは $0$、$p\to 0$ で無限大に発散する。監視が難しい仕事ほど高い賃金が必要になる、というわけだ。</p>
+  </div>
+  <p>このように、<strong>賃金水準の低下をペナルティーとして使い、監視するよりも安上がりに不正を抑止する</strong>考え方を<strong>効率賃金仮説</strong>という（「監視より効率的なやり方」という意味）。</p>
+
+  <h3>③ 演習：不正を防ぐ最低の上乗せ賃金</h3>
+  <p>不正の利益 $v$・発覚確率 $p$・通常賃金（年収）$w$ を動かして、不正を防ぐ最低の上乗せ賃金 $\bar w = w + \frac{(1-p)v}{p}$ を確かめよう。ここでは $w$ を年収とし、$v$ も同じ1年のあいだに得られる不正の利益とみなして比べる。グラフは「上乗せ額 $\frac{(1-p)v}{p}$ が発覚確率 $p$ とともにどう変わるか」を示している（上乗せ額は $w$ には依存しない）。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">上乗せ額 $\frac{(1-p)v}{p}$ と発覚確率 $p$ の関係</div>
+    <canvas id="canvas-eff"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>不正の利益 $v$ <span class="readout" id="r3-v">30 万円</span></label>
+        <input type="range" id="s3-v" min="10" max="100" step="5" value="30">
+      </div>
+      <div class="control">
+        <label>発覚確率 $p$ <span class="readout" id="r3-p">0.20</span></label>
+        <input type="range" id="s3-p" min="0.05" max="1" step="0.05" value="0.2">
+      </div>
+      <div class="control">
+        <label>通常賃金（年収）$w$ <span class="readout" id="r3-w">400 万円</span></label>
+        <input type="range" id="s3-w" min="250" max="700" step="10" value="400">
+      </div>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">必要な上乗せ $\frac{(1-p)v}{p}$：</span><span class="readout" id="r3-prem">—</span></span>
+      <span class="item"><span class="k">最低の効率賃金（年収）$\bar w$：</span><span class="readout" id="r3-wbar">—</span></span>
+    </div>
+    <div class="verdict" id="v3">発覚確率 $p$ が低いほど、不正を防ぐのに必要な上乗せは急激に大きくなる。</div>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q2</span>
+    </div>
+    <div class="answer-q">上の計算機で発覚確率 $p$ を $0.5 \to 0.1$ と下げると、必要な上乗せ $\frac{(1-p)v}{p}$ はどう変わったか。数値を書き、「監視が難しい仕事ほど賃金が高くなる」理由を効率賃金仮説の言葉で説明しよう。</div>
+    <textarea class="answer-input" data-qid="q2" placeholder="p=0.5 のとき上乗せ=… / p=0.1 のとき上乗せ=…&#10;理由：…"></textarea>
+    <span class="answer-save" data-for="q2">未保存</span>
+  </div>
+
+  <h3>④ 実証：産業間の賃金格差</h3>
+  <p>「同じ能力の労働者でも、<strong>産業が違うだけで賃金が違う</strong>のはなぜか」という問いに対し、<strong>Krueger &amp; Summers (1988)</strong> は、競争市場モデルでは説明できないが効率賃金仮説（Efficiency Wage Theory）で説明できると主張した。</p>
+
+  <table>
+    <tr><th class="left">競争モデルでは説明困難な事実</th><th class="left">効率賃金仮説による説明</th></tr>
+    <tr><td class="left">同じ能力でも産業で賃金差がある</td><td class="left">→ 賃金でやる気・忠誠心・離職率を調整</td></tr>
+    <tr><td class="left">業種を変えると大きく賃金が変動</td><td class="left">→ 効率賃金による「リスクの補償」</td></tr>
+    <tr><td class="left">離職率が低い産業ほど賃金が高い</td><td class="left">→ 高賃金が離職を防ぎ、企業利益に貢献</td></tr>
+    <tr><td class="left">労働条件の悪さでは説明できない</td><td class="left">→ 純粋な「雇用維持・選抜の手段」</td></tr>
+  </table>
+  <p class="caption">出典：Krueger and Summers (1988) の主張を整理。補償賃金仮説（労働条件の悪さ＝辛さ）では説明できない賃金差を、効率賃金仮説が補う。</p>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <h2 class="section-title"><span class="step-badge summary">SUMMARY</span>まとめと次回への課題</h2>
+
+  <h3>2つの仮説の対比</h3>
+  <p>今回学んだ2つの仮説は、どちらも「仕事ごとの賃金差」を説明するが、<strong>賃金を生み出す主体と論理が正反対</strong>である。</p>
+  <table>
+    <tr><th></th><th>補償賃金仮説</th><th>効率賃金仮説</th></tr>
+    <tr><td class="lead">主体</td><td>労働者（供給側）</td><td>企業（需要側）</td></tr>
+    <tr><td class="lead">なぜ高賃金か</td><td>辛さ・危険を埋めるため労働者が要求</td><td>不正・サボり・離職を防ぐため企業が支払う</td></tr>
+    <tr><td class="lead">キーとなる式</td><td>$\ell^*=\tfrac{t}{2}+\tfrac{y+\alpha z}{2w}$</td><td>$\bar w = w + \dfrac{(1-p)v}{p}$</td></tr>
+    <tr><td class="lead">実証例</td><td>危険手当・VSL（Black &amp; Kniesner ほか）</td><td>産業間賃金格差（Krueger &amp; Summers）</td></tr>
+  </table>
+
+  <div class="callout">
+    <p>どちらの仮説でも、最後は<strong>「解雇されると困る／次に就ける仕事の賃金が下がる」</strong>という構造が効いている。この「失うものがある」状態が、辛い仕事を引き受けさせたり、不正を思いとどまらせたりする。第6回の<strong>年功賃金（後払いによる規律付け）</strong>とも通じる考え方だ。</p>
+  </div>
+
+  <h3>本日の流れ</h3>
+  <ul>
+    <li><strong>消費余暇モデル</strong>：効用 $u=c\ell$、予算・時間の2制約、最適な余暇 $\ell^*=\tfrac{t}{2}+\tfrac{y}{2w}$</li>
+    <li><strong>補償賃金仮説</strong>：辛さ $z$ を効用に組み込むと $\ell^*=\tfrac{t}{2}+\tfrac{y+\alpha z}{2w}$。辛い仕事ほど高い賃金プレミアムが必要。危険な仕事の実証で確認</li>
+    <li><strong>効率賃金仮説</strong>：不正利益 $v$・発覚確率 $p$ から、不正を防ぐ最低の上乗せは $\frac{(1-p)v}{p}$。監視が難しい仕事ほど高賃金。産業間賃金格差で確認</li>
+  </ul>
+
+  <div class="note">
+    <span class="tag">次回の予告</span>
+    <p>次回は、<strong>情報の非対称性</strong>をテーマに、就職活動について議論する。求職者と企業のあいだで、お互いの情報が完全には分からないことが、何を引き起こすのかを考える。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">事前学習</span>
+    <p>求職者と企業の<strong>双方の視点</strong>から、就職活動や採用活動に伴って、<strong>どのような不安や懸念事項</strong>があるのかを考えてみよう。「相手の本当のところが分からない」という状況に注目すると考えやすい。</p>
+    <p>あわせて、<strong>自分が仕事に求めるものは何か</strong>を一度言葉にしておこう。補償賃金仮説で見たように、仕事の「辛さ」や「魅力」の感じ方は人それぞれで、何を重視するかによって選ぶ仕事は変わる。次のWebアプリ「Value Compass」を試してみてほしい。</p>
+    <p><a class="inline-link" href="https://munetomoando.github.io/value-compass/" target="_blank" rel="noopener">https://munetomoando.github.io/value-compass/</a></p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q3</span>
+    </div>
+    <div class="answer-q">就職活動・採用活動で、(1) 求職者が抱える不安・懸念、(2) 企業が抱える不安・懸念 をそれぞれ2つ以上挙げよう。さらに、それらが「相手の情報が分からないこと（情報の非対称性）」から来ているといえるか、考えてみよう。</div>
+    <textarea class="answer-input" data-qid="q3" placeholder="(1) 求職者の不安：… / …&#10;(2) 企業の不安：… / …&#10;情報の非対称性との関係：…"></textarea>
+    <span class="answer-save" data-for="q3">未保存</span>
+  </div>
+
+  <div class="note">
+    <span class="tag">メモ</span>
+    <p>各セクションに記入した内容はブラウザ内（localStorage）に自動で保存されます。同じ端末・同じブラウザでこのページを再度開けば、続きから読み直せます。</p>
+  </div>
+</section>
+
+<div class="footer">
+  労働経済論 第7回「補償賃金仮説と効率賃金仮説」補助教材<br>
+  日本大学 経済学部 / 安藤至大
+</div>
+
+</div>
+
+<script>
+/* =========================================
+   localStorage への保存 / 読み込み
+   ========================================= */
+const STORAGE_KEY = "labor-lecture-s07-answers";
+function loadAnswers() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveAnswers(obj) { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+
+const answers = loadAnswers();
+document.querySelectorAll("textarea.answer-input").forEach(t => {
+  const qid = t.dataset.qid;
+  if (answers[qid]) t.value = answers[qid];
+  const indicator = document.querySelector(`.answer-save[data-for="${qid}"]`);
+  let saveTimer;
+  const setIndicator = (state) => {
+    if (!indicator) return;
+    if (state === "saved") { indicator.textContent = "保存済み"; indicator.classList.add("saved"); }
+    else if (state === "saving") { indicator.textContent = "保存中…"; indicator.classList.remove("saved"); }
+    else { indicator.textContent = "未保存"; indicator.classList.remove("saved"); }
+  };
+  if (t.value) setIndicator("saved");
+  t.addEventListener("input", () => {
+    setIndicator("saving");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const a = loadAnswers();
+      a[qid] = t.value;
+      saveAnswers(a);
+      setIndicator("saved");
+    }, 350);
+  });
+});
+
+/* =========================================
+   STEP1: 最適余暇の計算機（読み取りのみ）
+   ℓ* = t/2 + y/(2w),  t = 16
+   ========================================= */
+(function() {
+  const sW = document.getElementById("s1-w");
+  const sY = document.getElementById("s1-y");
+  if (!sW || !sY) return;
+  const rW = document.getElementById("r1-w");
+  const rY = document.getElementById("r1-y");
+  const rL = document.getElementById("r1-l");
+  const rH = document.getElementById("r1-h");
+  const v1 = document.getElementById("v1");
+  const t = 16;
+  function update() {
+    const w = +sW.value, y = +sY.value;
+    rW.textContent = w + " 円";
+    rY.textContent = y.toLocaleString() + " 円";
+    let l = t/2 + y/(2*w);
+    if (l > t) l = t;
+    const h = t - l;
+    rL.textContent = l.toFixed(1) + " 時間";
+    rH.textContent = h.toFixed(1) + " 時間";
+    if (y === 0) {
+      v1.innerHTML = "労働以外の収入がゼロのときは、ちょうど半分（<strong>8 時間</strong>）が労働、半分が余暇になる。";
+    } else {
+      v1.innerHTML = `労働以外の収入 ${y.toLocaleString()} 円があると、余暇は <strong>${l.toFixed(1)} 時間</strong>に増え、` +
+        `労働は <strong>${h.toFixed(1)} 時間</strong>に減る。時給 <em>w</em> が高いほど、この効果は小さくなる。`;
+    }
+  }
+  [sW, sY].forEach(s => s.addEventListener("input", update));
+  update();
+})();
+
+/* =========================================
+   STEP2: 補償賃金プレミアム（Canvas 棒グラフ）
+   U(c,ℓ,z) = cℓ − αzh,  c = w(t−ℓ),  y = 0,  t = 16
+   ℓ* = t/2 + αz/(2w),  最大効用 U* を求め、
+   仕事2(z2)で U1 と等しくなる w2 を二分法で探索
+   ========================================= */
+(function() {
+  const canvas = document.getElementById("canvas-comp");
+  if (!canvas) return;
+  const sW = document.getElementById("s2-w");
+  const sZ = document.getElementById("s2-z");
+  const sA = document.getElementById("s2-a");
+  const rW = document.getElementById("r2-w");
+  const rZ = document.getElementById("r2-z");
+  const rA = document.getElementById("r2-a");
+  const rU1 = document.getElementById("r2-u1");
+  const rW2 = document.getElementById("r2-w2");
+  const rPrem = document.getElementById("r2-prem");
+  const v2 = document.getElementById("v2");
+  const dpr = window.devicePixelRatio || 1;
+  const t = 16;
+
+  // 与えられた w, z, α で最大効用 U* を返す
+  function Ustar(w, z, alpha) {
+    let l = t/2 + (alpha*z)/(2*w);
+    if (l > t) l = t; if (l < 0) l = 0;
+    const h = t - l;
+    const c = w * h; // y = 0
+    return c*l - alpha*z*h;
+  }
+  // 仕事2(z2)で目標効用 target に一致する時給 w2 を二分法で
+  function solveW2(target, z2, alpha, wBase) {
+    let lo = 1, hi = 100000;
+    for (let i = 0; i < 60; i++) {
+      const mid = (lo + hi) / 2;
+      if (Ustar(mid, z2, alpha) < target) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  function resize() { canvas.width = canvas.clientWidth * dpr; canvas.height = canvas.clientHeight * dpr; }
+
+  function draw() {
+    resize();
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    ctx.clearRect(0, 0, W, H);
+
+    const w = +sW.value, z = +sZ.value, alpha = +sA.value;
+    rW.textContent = w + " 円";
+    rZ.textContent = z.toFixed(1);
+    rA.textContent = alpha;
+
+    const U1 = Ustar(w, 0, alpha);          // 仕事1（ラク）
+    const w2 = solveW2(U1, z, alpha, w);    // 仕事2に必要な時給
+    const prem = w2 - w;
+    rU1.textContent = Math.round(U1).toLocaleString();
+    rW2.textContent = Math.round(w2).toLocaleString() + " 円";
+    rPrem.textContent = "+" + Math.round(prem).toLocaleString() + " 円";
+
+    // 棒グラフ：仕事1の時給 w と 仕事2に必要な時給 w2
+    const data = [
+      { label: "仕事1（ラク, z=0）", v: w,  color: "#0e7490" },
+      { label: "仕事2（辛い, z=" + z.toFixed(1) + "）", v: w2, color: "#b45309" }
+    ];
+    const padL = 64, padR = 20, padT = 24, padB = 46;
+    const x0 = padL, x1 = W - padR, y0 = H - padB, y1 = padT;
+    const maxV = Math.max(w2, w) * 1.15;
+    const yOf = v => y0 - (y0 - y1) * v / maxV;
+
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.stroke();
+
+    // 目盛（500円刻み）
+    ctx.font = "11px 'JetBrains Mono', monospace";
+    ctx.fillStyle = "#6b7280"; ctx.textAlign = "right";
+    const step = 500;
+    for (let val = 0; val <= maxV; val += step) {
+      const y = yOf(val);
+      ctx.strokeStyle = "#eceae3"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+      ctx.fillStyle = "#6b7280";
+      ctx.fillText(val.toLocaleString(), x0 - 6, y + 4);
+    }
+
+    const n = data.length;
+    const slot = (x1 - x0) / n;
+    const bw = Math.min(slot * 0.42, 120);
+    data.forEach((d, i) => {
+      const cx = x0 + slot * (i + 0.5);
+      const top = yOf(d.v);
+      ctx.fillStyle = d.color;
+      ctx.fillRect(cx - bw/2, top, bw, y0 - top);
+      ctx.fillStyle = "#1f2937"; ctx.textAlign = "center";
+      ctx.font = "13px 'JetBrains Mono', monospace";
+      ctx.fillText(Math.round(d.v).toLocaleString() + "円", cx, top - 8);
+      ctx.fillStyle = "#4b5563"; ctx.font = "12px 'Noto Sans JP', sans-serif";
+      ctx.fillText(d.label, cx, y0 + 18);
+    });
+
+    // プレミアムの注記（仕事2の棒の上の差分）
+    if (prem > 1) {
+      const cx2 = x0 + slot * 1.5;
+      ctx.strokeStyle = "#b91c1c"; ctx.setLineDash([4,3]); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(cx2 + bw/2 + 6, yOf(w)); ctx.lineTo(cx2 + bw/2 + 6, yOf(w2)); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    if (z === 0) {
+      v2.innerHTML = "辛さ <em>z</em> = 0 のときは2つの仕事は同じ。必要な時給も同じで、プレミアムは <strong>0 円</strong>。";
+    } else {
+      v2.innerHTML = `辛さ <em>z</em> = ${z.toFixed(1)} の仕事で同じ満足度を得るには、時給を <span class="ng">+${Math.round(prem).toLocaleString()} 円</span> 上乗せして ` +
+        `<strong>${Math.round(w2).toLocaleString()} 円</strong>にする必要がある。これが補償賃金プレミアム。`;
+    }
+  }
+  [sW, sZ, sA].forEach(s => s.addEventListener("input", draw));
+  window.addEventListener("resize", draw);
+  setTimeout(draw, 50);
+})();
+
+/* =========================================
+   STEP3: 効率賃金（Canvas 折れ線：上乗せ (1-p)v/p vs p）
+   ========================================= */
+(function() {
+  const canvas = document.getElementById("canvas-eff");
+  if (!canvas) return;
+  const sV = document.getElementById("s3-v");
+  const sP = document.getElementById("s3-p");
+  const sW = document.getElementById("s3-w");
+  const rV = document.getElementById("r3-v");
+  const rP = document.getElementById("r3-p");
+  const rW = document.getElementById("r3-w");
+  const rPrem = document.getElementById("r3-prem");
+  const rWbar = document.getElementById("r3-wbar");
+  const v3 = document.getElementById("v3");
+  const dpr = window.devicePixelRatio || 1;
+
+  function resize() { canvas.width = canvas.clientWidth * dpr; canvas.height = canvas.clientHeight * dpr; }
+
+  function draw() {
+    resize();
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    ctx.clearRect(0, 0, W, H);
+
+    const v = +sV.value, p = +sP.value, w = +sW.value;
+    rV.textContent = v + " 万円";
+    rP.textContent = p.toFixed(2);
+    rW.textContent = w + " 万円";
+    const prem = v * (1 - p) / p;
+    rPrem.textContent = prem.toFixed(1) + " 万円";
+    rWbar.textContent = (w + prem).toFixed(1) + " 万円";
+
+    const padL = 56, padR = 18, padT = 20, padB = 44;
+    const x0 = padL, x1 = W - padR, y0 = H - padB, y1 = padT;
+    const pMin = 0.05, pMax = 1;
+    // y の最大は p=pMin での値（見やすいよう上限を少し抑える）
+    const yMax = Math.min(v * (1 - pMin) / pMin, v * (1 - 0.1) / 0.1 * 1.1);
+    const xOf = pp => x0 + (x1 - x0) * (pp - pMin) / (pMax - pMin);
+    const yOf = val => y0 - (y0 - y1) * Math.min(val, yMax) / yMax;
+
+    // 軸
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.stroke();
+    // 軸ラベル
+    ctx.fillStyle = "#6b7280"; ctx.font = "12px 'Noto Sans JP', sans-serif";
+    ctx.textAlign = "center"; ctx.fillText("発覚確率 p", (x0+x1)/2, H - 10);
+    ctx.save(); ctx.translate(16, (y0+y1)/2); ctx.rotate(-Math.PI/2);
+    ctx.fillText("上乗せ額（万円）", 0, 0); ctx.restore();
+
+    // x 目盛
+    ctx.font = "11px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+    for (let pp = 0.2; pp <= 1.001; pp += 0.2) {
+      const x = xOf(pp);
+      ctx.strokeStyle = "#eceae3"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
+      ctx.fillStyle = "#6b7280"; ctx.fillText(pp.toFixed(1), x, y0 + 16);
+    }
+    // y 目盛
+    ctx.textAlign = "right";
+    const yStep = yMax <= 200 ? 50 : 100;
+    for (let val = 0; val <= yMax; val += yStep) {
+      const y = yOf(val);
+      ctx.strokeStyle = "#eceae3"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+      ctx.fillStyle = "#6b7280"; ctx.fillText(val, x0 - 6, y + 4);
+    }
+
+    // 曲線 (1-p)v/p
+    ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2.8; ctx.beginPath();
+    let started = false;
+    for (let px = 0; px <= x1 - x0; px++) {
+      const pp = pMin + (pMax - pMin) * px / (x1 - x0);
+      const val = v * (1 - pp) / pp;
+      const X = x0 + px, Y = yOf(val);
+      if (val > yMax && !started) continue;
+      if (!started) { ctx.moveTo(X, Y); started = true; } else ctx.lineTo(X, Y);
+    }
+    ctx.stroke();
+
+    // 現在の点
+    const cx = xOf(p), cy = yOf(prem);
+    if (prem <= yMax) {
+      ctx.strokeStyle = "#dc2626"; ctx.setLineDash([4,3]); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(cx, y0); ctx.lineTo(cx, cy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(cx, cy); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, 7); ctx.stroke();
+    }
+
+    v3.innerHTML = `発覚確率 <em>p</em> = ${p.toFixed(2)} のとき、不正を防ぐ上乗せは <strong>${prem.toFixed(1)} 万円</strong>、` +
+      `効率賃金は <strong>${(w+prem).toFixed(1)} 万円</strong>。` +
+      `<em>p</em> が小さい（左に行く）ほど、<span class="ng">上乗せ額は急激に増える</span>。`;
+  }
+  [sV, sP, sW].forEach(s => s.addEventListener("input", draw));
+  window.addEventListener("resize", draw);
+  setTimeout(draw, 50);
+})();
+</script>
+</body>
+</html>
